@@ -99,9 +99,13 @@
   .chip.primary:hover { color: var(--bg); opacity: 0.9; }
 
   /* 8x8 systolic array: a diagonal wavefront sweeps through, as operands do */
-  .array { display: grid; grid-template-columns: repeat(8, 14px); gap: 5px; }
+  .array-box {
+    --cell-size: 14px;
+    display: grid; justify-items: center; width: max-content; text-decoration: none;
+  }
+  .array { display: grid; grid-template-columns: repeat(8, var(--cell-size)); gap: 5px; }
   .array span {
-    width: 14px; height: 14px; border-radius: 3px; background: var(--grid-off);
+    width: var(--cell-size); height: var(--cell-size); border-radius: 3px; background: var(--grid-off);
     animation: wave 3.2s ease-in-out infinite;
     animation-delay: calc(var(--d) * 0.12s);
   }
@@ -109,8 +113,12 @@
     0%, 30%, 100% { background: var(--grid-off); }
     12% { background: var(--grid-on); }
   }
-  @media (prefers-reduced-motion: reduce) { .array span { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .array span { animation: none; }
+    .array .wavefront { background: var(--grid-on); }
+  }
   .array-cap { font: 12px var(--mono); color: var(--faint); margin-top: 10px; text-align: center; }
+  .array-box:hover .array-cap, .array-box:focus-visible .array-cap { color: var(--accent); text-decoration: underline; }
 
   /* ---------- facts strip ---------- */
   .facts {
@@ -186,7 +194,7 @@
 
   @media (max-width: 720px) {
     .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 28px; }
-    .array-box { display: none; }
+    .array-box { --cell-size: 10px; }
     .facts { grid-template-columns: 1fr; }
     .fact, .fact + .fact { padding: 14px 0; }
     .entry { grid-template-columns: 1fr; gap: 4px; }
@@ -228,10 +236,10 @@
         <a class="chip" href="https://doi.org/10.1109/ISSCC49661.2025.10904733">ISSCC 2025</a>
       </div>
     </div>
-    <div class="array-box" aria-hidden="true">
-      <div class="array" id="array"></div>
+    <a class="array-box" href="#tinytpu" aria-label="8×8 systolic wavefront for TinyTPU">
+      <div class="array" id="array" aria-hidden="true"></div>
       <div class="array-cap">8×8 systolic wavefront</div>
-    </div>
+    </a>
   </div>
 
   <div class="facts">
@@ -311,11 +319,11 @@
           <div class="metric"><b>0.83 B</b><span>with qmac8 + requant8</span></div>
           <div class="metric"><b>0.21 B</b><span>with 8×8 tile engine</span></div>
         </div>
-        <div class="note">Full-inference Spike instruction counts — ISA-level measurements, not hardware speedup.</div>
+        <div class="note"><a href="https://github.com/lvcidnu11/Neural_Accelerator/blob/main/docs/spike-results.md">Full-model Spike results</a> · The scalar baseline retired 42.53× as many CPU instructions as the tile-offload run.</div>
         <div class="stack"><span>C</span><span>RISC-V</span><span>Spike</span><span>TFLM</span><span>Python</span></div>
       </article>
 
-      <article class="card">
+      <article class="card" id="tinytpu">
         <div class="tag">RTL · accelerator</div>
         <h3><a href="https://github.com/lvcidnu11/TinyTPU">TinyTPU</a></h3>
         <p>The RTL for that 8×8 tile: an output-stationary INT8 systolic array with INT32 accumulators, skewed operand feed and per-lane buffers, for reductions up to 1024.</p>
@@ -330,7 +338,7 @@
       <article class="card">
         <div class="tag">Embedded · data acquisition</div>
         <h3><a href="https://github.com/lvcidnu11/LTC2500-32-Driver">LTC2500-32 ADC driver</a></h3>
-        <p>FPGA acquisition control for a 32-bit SAR ADC: conversion triggering, busy monitoring, serial capture and digital-filter configuration, with an Ethernet path to the host for capture and post-processing.</p>
+        <p>SystemVerilog drivers for the 32-bit SAR ADC used in UofT ISML neural-signal acquisition. The Genesys&nbsp;2 implementation forwards each filtered word as four bytes to Ethernet. A parameterized implementation adds filter configuration and flags missed conversion deadlines and readout overruns.</p>
         <div class="stack"><span>SystemVerilog</span><span>FPGA</span><span>Ethernet</span></div>
       </article>
 
@@ -399,6 +407,7 @@
       for (var c = 0; c < 8; c++) {
         var cell = document.createElement("span");
         cell.style.setProperty("--d", r + c);
+        if (r + c === 7) cell.className = "wavefront";
         array.appendChild(cell);
       }
 
