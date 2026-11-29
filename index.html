@@ -180,6 +180,8 @@
   .note { font-size: 12.5px; color: var(--faint); margin: -6px 0 14px; }
   .card img { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #fff; margin: 4px 0 14px; }
   .card.wide .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: start; }
+  .card .plot { display: block; }
+  .card .plot img { display: block; height: auto; margin: 4px 0 0; }
 
   /* ---------- skills ---------- */
   .skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 24px; font-size: 15px; }
@@ -357,6 +359,46 @@
             <div class="stack"><span>HSPICE</span><span>gm/Id</span><span>Python</span></div>
           </div>
           <img src="https://raw.githubusercontent.com/lvcidnu11/analog-mixed-signal-design/main/assets/telescopic-ota-bode.png" alt="Bode plot of the telescopic OTA differential AC response" loading="lazy" />
+        </div>
+      </article>
+
+      <article class="card wide" id="ess5290-amplifier">
+        <div class="split">
+          <div>
+            <div class="tag">NTHU ESS5290 · Analog IC design</div>
+            <h3>Self-biased two-stage amplifier</h3>
+            <p>I replaced an ideal current reference with a cascoded constant-<i>g</i><sub>m</sub> bias circuit and a start-up circuit in a Miller-compensated amplifier. The bias settled at 30.05&nbsp;µA and varied by 0.78% across a 3.0–3.6&nbsp;V supply sweep.</p>
+            <div class="metrics">
+              <div class="metric"><b>102.10 dB</b><span>DC gain</span></div>
+              <div class="metric"><b>88.25 MHz</b><span>unity-gain frequency</span></div>
+              <div class="metric"><b>68.5°</b><span>phase margin</span></div>
+            </div>
+            <div class="note">HSPICE simulation: TT, 25&nbsp;°C, 3.3&nbsp;V, 1&nbsp;pF load. Amplifier power was 1.043&nbsp;mW, excluding the 0.215&nbsp;mW bias circuit.</div>
+            <div class="stack"><span>180 nm CMOS</span><span>Miller compensation</span><span>Bias start-up</span></div>
+          </div>
+          <a class="plot" href="assets/ess5290-bias-startup.png" aria-label="Open full-size ESS5290 bias start-up plot">
+            <img src="assets/ess5290-bias-startup.png" width="1035" height="734" alt="Simulated supply ramp response. The start-up circuit injects a brief pulse and shuts off as the bias current settles to 30.05 microamps." loading="lazy" />
+          </a>
+        </div>
+      </article>
+
+      <article class="card wide" id="ee5230-tia">
+        <div class="split">
+          <div>
+            <div class="tag">NTHU EE5230 · Analog IC design</div>
+            <h3>Shunt–shunt feedback transimpedance amplifier</h3>
+            <p>I sized a CMOS inverter with a 2&nbsp;kΩ feedback resistor and used a two-port <i>y</i>-parameter model to cross-check the HSPICE response. A 45-point process, voltage, and temperature sweep showed transimpedance outside the 1.90–2.10&nbsp;kΩ window and a worst-case bandwidth of 409&nbsp;MHz against a 450&nbsp;MHz target.</p>
+            <div class="metrics">
+              <div class="metric"><b>1.906 kΩ</b><span>DC transimpedance</span></div>
+              <div class="metric"><b>1.989 kΩ</b><span>peak transimpedance</span></div>
+              <div class="metric"><b>627.0 MHz</b><span>−3 dB bandwidth</span></div>
+            </div>
+            <div class="note">Nominal HSPICE simulation: TT, 27&nbsp;°C, 1.5&nbsp;V, 3.50&nbsp;mA supply current.</div>
+            <div class="stack"><span>180 nm CMOS</span><span>Feedback analysis</span><span>PVT sweeps</span></div>
+          </div>
+          <a class="plot" href="assets/ee5230-tia-response.png" aria-label="Open full-size EE5230 transimpedance response plot">
+            <img src="assets/ee5230-tia-response.png" width="1040" height="740" alt="Nominal transimpedance magnitude peaks at 1.989 kiloohms at 292 megahertz and falls to the minus 3 decibel level at 627 megahertz." loading="lazy" />
+          </a>
         </div>
       </article>
 
