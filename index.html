@@ -320,23 +320,25 @@
     <h2>Selected projects</h2>
     <div class="projects">
 
-      <article class="card wide">
+      <article class="card wide" id="neural-accelerator">
         <div class="tag">Computer architecture · HW/SW co-design</div>
         <h3><a href="https://github.com/lvcidnu11/Neural_Accelerator">RV64IMC acceleration of W8A8 DeiT-Tiny</a></h3>
-        <p>Bare-metal INT8 vision-transformer inference on RISC-V, with custom <code>qmac8</code>/<code>requant8</code> instructions and an 8×8 matrix-tile extension modelled in Spike. Every run checks 14 stage hashes and all 1,000 output logits against a Python reference.</p>
+        <p>Bare-metal INT8 inference with a core-coupled 8×8 systolic array on CV-Wally. The RTL integrates an activation buffer with hardware transpose and fused requantization. The project also evaluates memory and pipeline changes and optimizes LayerNorm, softmax, and the FC1+GELU path while preserving bit-exact inference.</p>
         <div class="metrics">
-          <div class="metric"><b>9.12 B</b><span>baseline retired instr.</span></div>
-          <div class="metric"><b>0.83 B</b><span>with qmac8 + requant8</span></div>
-          <div class="metric"><b>0.21 B</b><span>with 8×8 tile engine</span></div>
+          <div class="metric"><b>154.3 M</b><span>CPU instructions for full inference</span></div>
+          <div class="metric"><b>0.226 ms</b><span>estimated time per FC tile</span></div>
+          <div class="metric"><b>83.69×</b><span>estimated tile throughput per mm²</span></div>
         </div>
-        <div class="note"><a href="https://github.com/lvcidnu11/Neural_Accelerator/blob/main/docs/spike-results.md">Full-model Spike results</a> · The scalar baseline retired 42.53× as many CPU instructions as the tile-offload run.</div>
-        <div class="stack"><span>C</span><span>RISC-V</span><span>Spike</span><span>TFLM</span><span>Python</span></div>
+        <div class="note">Full model on Spike: 9.116 B → 154.3 M retired CPU instructions (59.08× reduction), with all 14 stage hashes and 1,000 logits matching the reference.</div>
+        <div class="note">16×192×64 FC tile on the area-efficient CV-Wally configuration: 18,814 simulated cycles at zero added memory wait states. Timing and throughput per mm² use pre-layout SAED32 estimates. The estimated tile time is 114.65× faster than scalar.</div>
+        <div class="note"><a href="https://github.com/lvcidnu11/Neural_Accelerator/blob/main/docs/conclusion.md">Final results and design tradeoffs</a> · <a href="https://github.com/lvcidnu11/Neural_Accelerator/blob/main/docs/reproduction.md">Reproduction guide</a></div>
+        <div class="stack"><span>RISC-V</span><span>SystemVerilog</span><span>CV-Wally</span><span>Spike</span><span>SAED32</span></div>
       </article>
 
       <article class="card" id="tinytpu">
         <div class="tag">RTL · accelerator</div>
         <h3><a href="https://github.com/lvcidnu11/TinyTPU">TinyTPU</a></h3>
-        <p>The RTL for that 8×8 tile: an output-stationary INT8 systolic array with INT32 accumulators, skewed operand feed and per-lane buffers, for reductions up to 1024.</p>
+        <p>A standalone 8×8 output-stationary INT8 systolic array with INT32 accumulators, skewed operand feed and per-lane buffers, for reductions up to 1024.</p>
         <div class="metrics">
           <div class="metric"><b>64</b><span>MACs / cycle</span></div>
           <div class="metric"><b>k + 17</b><span>cycles per tile</span></div>
@@ -446,7 +448,7 @@
 
   <footer id="contact">
     <span><a href="mailto:shucheng.gong@mail.utoronto.ca">shucheng.gong@mail.utoronto.ca</a> · Toronto</span>
-    <span>updated Nov 2026</span>
+    <span>updated Dec 2026</span>
   </footer>
 
 </div>
